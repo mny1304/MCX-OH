@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark only" />
+  <meta name="google" content="notranslate" />
+  <meta name="theme-color" content="#000000" />
+  <title>MCX OMNI-HUB // All-in-One AI OS</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-glow glow-blue"></div>
+  <div class="ambient-glow glow-purple"></div>
+
+  <!-- نوار فرمان بالا -->
+  <header class="top-bar glass">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <span class="logo-text notranslate">MCX <span class="badge">OMNI-HUB</span></span>
+    </div>
+
+    <div class="controls">
+      <button id="install-pwa-btn" class="icon-btn hidden" title="Install App">📲</button>
+      <button id="lang-toggle" class="icon-btn" title="Switch Language">
+        <span id="lang-label">FA</span>
+      </button>
+      <button id="eco-toggle" class="icon-btn grid-btn" title="MCX Ecosystem">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/>
+          <circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/>
+          <circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- منوی ۹ نقطه‌ای اکوسیستم کامل (همه گره‌ها ONLINE) -->
+  <div id="eco-menu" class="eco-dropdown glass hidden">
+    <div class="eco-header" data-i18n="eco_title">MCX QUAD-CORE ECOSYSTEM</div>
+    <div class="eco-list">
+      <a href="https://mcx-core.pages.dev" class="eco-item">
+        <div class="eco-info">
+          <strong class="notranslate">MCX CORE</strong>
+          <span data-i18n="eco_core_desc">Identity & Live Telemetry</span>
+        </div>
+        <span class="status online">ONLINE</span>
+      </a>
+      <a href="https://mcx-vortex.pages.dev" class="eco-item">
+        <div class="eco-info">
+          <strong class="notranslate">MCX VORTEX</strong>
+          <span data-i18n="eco_vortex_desc">Interactive & Generative Playground</span>
+        </div>
+        <span class="status online">ONLINE</span>
+      </a>
+      <a href="https://mcx-labs.pages.dev" class="eco-item">
+        <div class="eco-info">
+          <strong class="notranslate">MCX LABS</strong>
+          <span data-i18n="eco_labs_desc">Model Arena & Tech Radar</span>
+        </div>
+        <span class="status online">ONLINE</span>
+      </a>
+      <a href="#" class="eco-item active">
+        <div class="eco-info">
+          <strong class="notranslate">MCX OMNI-HUB</strong>
+          <span data-i18n="eco_hub_desc">Infinite AI Models & OS PWA</span>
+        </div>
+        <span class="status online">ONLINE</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- نوار ناوبری ماژول‌های OMNI-HUB -->
+  <nav class="hub-nav glass">
+    <button class="nav-btn active" data-tab="tab-chat" data-i18n="nav_chat">💬 OMNI-CHAT</button>
+    <button class="nav-btn" data-tab="tab-vision" data-i18n="nav_vision">🎨 VISION</button>
+    <button class="nav-btn" data-tab="tab-video" data-i18n="nav_video">🎬 VIDEO STUDIO</button>
+    <button class="nav-btn" data-tab="tab-audio" data-i18n="nav_audio">🎙️ VOICE</button>
+    <button class="nav-btn" data-tab="tab-vault" data-i18n="nav_vault">🧰 TOOLS & DIRECTORY</button>
+  </nav>
+
+  <main class="container">
+    <!-- ۱. موتور چت و استدلال چندمدلی با حافظه -->
+    <section id="tab-chat" class="card glass hub-panel">
+      <div class="card-header">
+        <span class="card-title" data-i18n="chat_title">MULTI-MODEL NEURAL CHAT // ZERO-TOKEN</span>
+        <button id="clear-chat-btn" class="mini-btn" data-i18n="btn_clear_chat">🗑 NEW CHAT</button>
+      </div>
+
+      <div class="chat-toolbar">
+        <select id="chat-model-select">
+          <option value="openai">OpenAI GPT-4o Mini (Balanced)</option>
+          <option value="deepseek">DeepSeek R1 / V3 (Deep Logic)</option>
+          <option value="qwen">Qwen 2.5 Coder (Programming)</option>
+          <option value="mistral">Mistral Large (Creative & Multilingual)</option>
+          <option value="llama">Meta Llama 3.3 (Fast Open)</option>
+          <option value="searchgpt">SearchGPT (Live Web Search)</option>
+        </select>
+      </div>
+
+      <div id="chat-messages" class="chat-box">
+        <!-- پیام‌ها اینجا رندر می‌شوند -->
+      </div>
+
+      <div class="chat-input-row">
+        <textarea id="chat-input" rows="2" data-i18n-placeholder="chat_placeholder" placeholder="Ask anything, write code, or search the live web..."></textarea>
+        <button id="send-chat-btn" class="primary-btn" data-i18n="btn_send">➤</button>
+      </div>
+    </section>
+
+    <!-- ۲. استودیو تصویرسازی نامحدود -->
+    <section id="tab-vision" class="card glass hub-panel hidden">
+      <div class="card-header">
+        <span class="card-title" data-i18n="vision_title">INFINITE VISION GENERATOR</span>
+        <span class="freq-tag notranslate">FLUX / TURBO</span>
+      </div>
+
+      <div class="vision-form">
+        <input type="text" id="img-prompt" data-i18n-placeholder="img_placeholder" placeholder="Describe the image you want to create..." />
+        <div class="vision-options">
+          <select id="img-model">
+            <option value="flux">Flux Realism</option>
+            <option value="turbo">Turbo Fast</option>
+          </select>
+          <select id="img-ratio">
+            <option value="1024x1024">1:1 Square</option>
+            <option value="768x1344">9:16 Reels / Shorts</option>
+            <option value="1344x768">16:9 YouTube / Cinema</option>
+          </select>
+        </div>
+        <button id="create-img-btn" class="primary-btn full-btn" data-i18n="btn_create_img">✨ GENERATE IMAGE</button>
+      </div>
+
+      <div class="media-stage">
+        <div id="img-status" class="stage-placeholder" data-i18n="img_ready">READY TO GENERATE</div>
+        <img id="generated-img" class="hidden" crossorigin="anonymous" alt="AI Artwork" />
+      </div>
+
+      <div id="img-actions" class="media-actions hidden">
+        <a id="download-img-btn" class="secondary-btn" download="mcx-vision.jpg" data-i18n="btn_download">⬇ DOWNLOAD</a>
+        <button id="send-to-video-btn" class="primary-btn" data-i18n="btn_animate">🎬 ANIMATE IN VIDEO STUDIO</button>
+      </div>
+    </section>
+
+    <!-- ۳. استودیو ویدیو و انیمیت سینمایی (بدون نیاز به سرور) -->
+    <section id="tab-video" class="card glass hub-panel hidden">
+      <div class="card-header">
+        <span class="card-title" data-i18n="video_title">MCX MOTION & VIDEO ENGINE</span>
+        <span class="freq-tag" data-i18n="video_badge">CLIENT-SIDE RENDER</span>
+      </div>
+
+      <div class="video-controls">
+        <label class="file-upload-btn">
+          <input type="file" id="video-img-upload" accept="image/*" hidden />
+          <span data-i18n="btn_upload_frame">📁 UPLOAD IMAGE OR USE GENERATED</span>
+        </label>
+
+        <div class="motion-settings">
+          <select id="motion-effect">
+            <option value="zoom">Cinematic Slow Zoom + Neon Particles</option>
+            <option value="pulse">Cyberpunk Pulse & Glitch Wave</option>
+            <option value="orbit">3D Parallax Drift + Energy Dust</option>
+          </select>
+          <button id="record-video-btn" class="primary-btn" data-i18n="btn_record">⏺ RENDER 5s VIDEO</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="motion-canvas" width="540" height="540"></canvas>
+      </div>
+
+      <div id="video-download-area" class="video-result-bar hidden">
+        <span data-i18n="video_done">✅ VIDEO RENDERED SUCCESSFULLY</span>
+        <a id="download-video-link" class="primary-btn" download="mcx-motion.webm" data-i18n="btn_save_video">⬇ SAVE VIDEO</a>
+      </div>
+
+      <!-- دسترسی سریع به گره‌های باز تولید ویدیو از متن -->
+      <div class="open-video-nodes">
+        <div class="sub-header" data-i18n="open_vid_title">OPEN TEXT-TO-VIDEO NODES (EXTERNAL FREE GPU):</div>
+        <div class="node-links">
+          <a href="https://huggingface.co/spaces/Wan-AI/Wan2.1" target="_blank" class="node-pill">Wan 2.1 Video ↗</a>
+          <a href="https://huggingface.co/spaces/Lightricks/ltx-video-distilled" target="_blank" class="node-pill">LTX-Video Fast ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ۴. استودیو صوت و گویندگی هوشمند -->
+    <section id="tab-audio" class="card glass hub-panel hidden">
+      <div class="card-header">
+        <span class="card-title" data-i18n="audio_title">NEURAL VOICE SYNTHESIZER (TTS)</span>
+        <span class="freq-tag">ZERO-TOKEN AUDIO</span>
+      </div>
+
+      <textarea id="tts-text" rows="3" data-i18n-placeholder="tts_placeholder" placeholder="Enter text to convert into natural AI voice..."></textarea>
+
+      <div class="tts-controls">
+        <select id="tts-voice">
+          <option value="onyx">Onyx (Deep Cinematic Male)</option>
+          <option value="nova">Nova (Bright Futuristic Female)</option>
+          <option value="alloy">Alloy (Balanced Narrator)</option>
+          <option value="echo">Echo (Crisp Tech Voice)</option>
+        </select>
+        <button id="generate-voice-btn" class="primary-btn" data-i18n="btn_gen_voice">🎙️ SYNTHESIZE VOICE</button>
+      </div>
+
+      <div id="audio-output-box" class="audio-result hidden">
+        <audio id="tts-player" controls></audio>
+      </div>
+    </section>
+
+    <!-- ۵. جعبه‌ابزار سریع، خزانه پرامپت و دایرکتوری سطوح هوش مصنوعی -->
+    <section id="tab-vault" class="card glass hub-panel hidden">
+      <div class="card-header">
+        <span class="card-title" data-i18n="tools_title">ONE-CLICK AI TOOLKIT</span>
+        <span class="freq-tag">AUTO-LAUNCH</span>
+      </div>
+
+      <div class="toolkit-grid">
+        <button class="tool-card" data-tool="prompt_enhancer">
+          <strong data-i18n="tool_1_t">✨ Prompt Architect</strong>
+          <span data-i18n="tool_1_d">Upgrade simple ideas into pro AI prompts</span>
+        </button>
+        <button class="tool-card" data-tool="code_debugger">
+          <strong data-i18n="tool_2_t">🛠 Code Debugger</strong>
+          <span data-i18n="tool_2_d">Fix bugs & optimize HTML/JS/Python</span>
+        </button>
+        <button class="tool-card" data-tool="viral_hook">
+          <strong data-i18n="tool_3_t">🚀 Viral Hook Generator</strong>
+          <span data-i18n="tool_3_d">Create high-retention X & YouTube hooks</span>
+        </button>
+        <button class="tool-card" data-tool="summarizer">
+          <strong data-i18n="tool_4_t">⚡ Instant Summarizer</strong>
+          <span data-i18n="tool_4_d">Extract core insights from long text</span>
+        </button>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="card-header">
+        <span class="card-title" data-i18n="dir_title">AI UNIVERSE DIRECTORY (7 LEVELS)</span>
+        <span class="freq-tag">2026 ARCHITECTURE</span>
+      </div>
+      <div id="ai-directory-list" class="directory-list">
+        <!-- توسط hub.js رندر می‌شود -->
+      </div>
+    </section>
+  </main>
+
+  <script src="lang.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>
